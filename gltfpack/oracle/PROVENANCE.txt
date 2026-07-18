@@ -1,0 +1,15 @@
+gltfpack C++ vendored as a test-only differential oracle.
+NOT shipped. Source: github.com/zeux/meshoptimizer
+Pinned commit: b2faaa14d61c37180299f7c888ead0612a1a8730
+
+vendor/gltf    upstream gltf/ (gltfpack sources; gltfpack.cpp itself is not
+               vendored because it defines main(), so the *_oracle.cpp shims
+               carry verbatim copies of the static functions under test)
+vendor/src     the subset of upstream src/ that gltfpack's writers link
+vendor/extern  upstream extern/ single-header C libraries (cgltf, fast_obj)
+
+Not vendored: gltf/basisenc.cpp and gltf/basislib.cpp (texture encoding via
+Basis Universal; out of scope for the pure-Rust port).
+
+Refresh with: cargo xtask vendor <path-to-upstream-checkout>
+          or: cargo xtask vendor --clone <git-ref>

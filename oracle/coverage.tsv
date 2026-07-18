@@ -1,0 +1,98 @@
+# Differential-coverage ledger for the vendored meshoptimizer C API.
+# Every public meshopt_* function in oracle/vendor/meshoptimizer.h must have
+# a row here; `cargo xtask coverage` enforces it. Columns: <function> <TAB>
+# <kind> <TAB> <detail>. Kinds:
+#   covered  a differential test drives the C oracle for this function
+#   wrapper  thin wrapper; <detail> names the covered function it forwards to
+#   skip     intentionally not differential-tested; <detail> says why
+#   todo     public and ported, but a differential test is still pending
+#
+meshopt_Allocator	skip	c++-only RAII allocator class; the Rust port allocates with std (src/allocator.rs)
+meshopt_IndexAdapter	skip	c++-only template adapting 16/32-bit index buffers
+meshopt_analyzeCoverage	covered	
+meshopt_analyzeOverdraw	covered	
+meshopt_analyzeVertexCache	covered	
+meshopt_analyzeVertexFetch	covered	
+meshopt_buildMeshlets	wrapper	meshopt_buildMeshletsFlex
+meshopt_buildMeshletsBound	covered	
+meshopt_buildMeshletsFlex	covered	
+meshopt_buildMeshletsScan	covered	
+meshopt_buildMeshletsSpatial	covered	
+meshopt_computeClusterBounds	covered	
+meshopt_computeMeshletBounds	covered	
+meshopt_computePositionExponent	covered	
+meshopt_computeSphereBounds	covered	
+meshopt_decodeFilterColor	covered	
+meshopt_decodeFilterExp	covered	
+meshopt_decodeFilterOct	covered	
+meshopt_decodeFilterQuat	covered	
+meshopt_decodeIndexBuffer	covered	
+meshopt_decodeIndexSequence	covered	
+meshopt_decodeIndexVersion	covered	
+meshopt_decodeMeshlet	covered	
+meshopt_decodeMeshletRaw	wrapper	meshopt_decodeMeshlet
+meshopt_decodeVertexBuffer	covered	
+meshopt_decodeVertexVersion	covered	
+meshopt_dequantizeHalf	covered	
+meshopt_encodeFilterColor	covered	
+meshopt_encodeFilterExp	covered	
+meshopt_encodeFilterOct	covered	
+meshopt_encodeFilterQuat	covered	
+meshopt_encodeIndexBuffer	covered	
+meshopt_encodeIndexBufferBound	covered	
+meshopt_encodeIndexSequence	covered	
+meshopt_encodeIndexSequenceBound	covered	
+meshopt_encodeIndexVersion	covered	
+meshopt_encodeMeshlet	covered	
+meshopt_encodeMeshletBound	covered	
+meshopt_encodeVertexBuffer	wrapper	meshopt_encodeVertexBufferLevel
+meshopt_encodeVertexBufferBound	covered	
+meshopt_encodeVertexBufferLevel	covered	
+meshopt_encodeVertexVersion	skip	process-global version setter; per-version codec parity is asserted via meshopt_encodeVertexBufferLevel
+meshopt_extractMeshletIndices	covered	
+meshopt_filterIndexBuffer	covered	
+meshopt_filterIndexBufferMulti	covered	
+meshopt_generateAdjacencyIndexBuffer	covered	
+meshopt_generatePositionRemap	covered	
+meshopt_generateProvokingIndexBuffer	covered	
+meshopt_generateShadowIndexBuffer	covered	
+meshopt_generateShadowIndexBufferMulti	covered	
+meshopt_generateTangents	covered	
+meshopt_generateTessellationIndexBuffer	covered	
+meshopt_generateVertexRemap	covered	
+meshopt_generateVertexRemapCustom	covered	
+meshopt_generateVertexRemapMulti	covered	
+meshopt_opacityMapCompact	covered	
+meshopt_opacityMapEntrySize	covered	
+meshopt_opacityMapMeasure	covered	
+meshopt_opacityMapRasterize	covered	
+meshopt_optimizeMeshlet	wrapper	meshopt_optimizeMeshletLevel
+meshopt_optimizeMeshletLevel	covered	
+meshopt_optimizeOverdraw	covered	
+meshopt_optimizeVertexCache	covered	
+meshopt_optimizeVertexCacheFifo	covered	
+meshopt_optimizeVertexCacheStrip	covered	
+meshopt_optimizeVertexFetch	covered	
+meshopt_optimizeVertexFetchRemap	covered	
+meshopt_partitionClusters	covered	
+meshopt_quantizeFloat	covered	
+meshopt_quantizeHalf	covered	
+meshopt_quantizeSnorm	covered	
+meshopt_quantizeUnorm	covered	
+meshopt_remapIndexBuffer	covered	
+meshopt_remapVertexBuffer	covered	
+meshopt_setAllocator	skip	installs C allocator callbacks; the Rust port has no global allocator hook
+meshopt_simplify	covered	
+meshopt_simplifyPoints	covered	
+meshopt_simplifyPrune	covered	
+meshopt_simplifyScale	covered	
+meshopt_simplifySloppy	covered	
+meshopt_simplifyWithAttributes	covered	
+meshopt_simplifyWithUpdate	covered	
+meshopt_spatialClusterPoints	covered	
+meshopt_spatialSortRemap	covered	
+meshopt_spatialSortTriangles	covered	
+meshopt_stripify	covered	
+meshopt_stripifyBound	covered	
+meshopt_unstripify	covered	
+meshopt_unstripifyBound	covered	

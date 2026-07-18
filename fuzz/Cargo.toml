@@ -1,0 +1,41 @@
+[package]
+name = "meshoptimizer-fuzz"
+version = "0.0.0"
+edition = "2021"
+rust-version = "1.87"
+publish = false
+description = "Fuzz harnesses for the meshoptimizer port, differential against the vendored C++"
+
+# Standalone crate: do not get absorbed into a parent workspace.
+[workspace]
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+optimesh = { path = ".." }
+
+[build-dependencies]
+cc = "1"
+
+[[bin]]
+name = "codec"
+path = "fuzz_targets/codec.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "cluster"
+path = "fuzz_targets/cluster.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "simplify"
+path = "fuzz_targets/simplify.rs"
+test = false
+doc = false
+bench = false

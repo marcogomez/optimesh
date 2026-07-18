@@ -1,0 +1,21 @@
+meshoptimizer development tools vendored as test-only differential oracles.
+NOT shipped. Source: github.com/zeux/meshoptimizer
+Pinned commit: b2faaa14d61c37180299f7c888ead0612a1a8730
+
+vendor/tools   upstream tools/: codectest.cpp and codecbench.cpp are compiled
+               as standalone reference executables by the integration tests;
+               vcachetuner.cpp is #included by tuner_oracle.cpp (its main and
+               sdefl instantiation renamed) so its evolution loop links into
+               the test binary; objloader.cpp provides the fast_obj
+               implementation the tuner references.
+vendor/src     meshoptimizer.h only (the tools include it as ../src/; the
+               implementation links from the library crate's oracle/vendor).
+vendor/extern  sdefl.h (deflate reference for tools/src/sdefl.rs) and
+               fast_obj.h.
+
+Not vendored: vcachetester.cpp (Windows/D3D11 hardware probe; the port is a
+portable wgpu reimplementation, TASKS.md R3.6) and wasmstubs.cpp (libc stubs
+for C++ wasm builds; Rust needs none).
+
+Refresh with: cargo xtask vendor <path-to-upstream-checkout>
+          or: cargo xtask vendor --clone <git-ref>

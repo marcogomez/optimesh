@@ -1,0 +1,48 @@
+[package]
+name = "meshopt-tools"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.87"
+publish = false
+license = "MIT"
+description = "Ports of meshoptimizer's development tools: codec benchmark and test, vertex-cache tuner and tester, and the deflate compressor they use"
+
+# Standalone crate: do not get absorbed into a parent workspace.
+[workspace]
+
+[features]
+# Compile the vendored C sources (sdefl and the tool harnesses) as a reference
+# oracle and link them into the test binary. Differential tests run identical
+# inputs through the Rust code and the oracle and assert identical output.
+# Test-only; the tools themselves never link any C.
+oracle = []
+# The GPU vertex-cache tester (a large dependency tree, so opt-in):
+# cargo run --features tester --bin vcachetester
+tester = ["dep:wgpu", "dep:pollster"]
+
+[dependencies]
+# The pure-Rust meshoptimizer port the tools exercise.
+optimesh = { path = ".." }
+# For fast_obj (OBJ mesh input in the vcache tuner).
+gltfpack = { path = "../gltfpack" }
+# GPU access for the vertex-cache tester's pipeline-statistics queries.
+wgpu = { version = "24", optional = true }
+pollster = { version = "0.4", optional = true }
+
+[[bin]]
+name = "vcachetester"
+required-features = ["tester"]
+
+[dev-dependencies]
+rand = "0.8"
+rand_chacha = "0.3"
+
+[build-dependencies]
+cc = "1"
+
+# The tuner explores random score tables that the library's debug assertions
+# reject (a non-positive neighbor score trips one of them), so those assertions
+# are disabled here to keep the library at release semantics under this crate.
+# Tests inherit this from the dev profile.
+[profile.dev.package.optimesh]
+debug-assertions = false

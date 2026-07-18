@@ -1,0 +1,11 @@
+# Lets `cargo xtask <command>` work from the project root. The alias's manifest
+# path is resolved relative to the invocation directory.
+[alias]
+xtask = "run --quiet --manifest-path xtask/Cargo.toml --"
+
+# Cross-compiling to aarch64 lets the NEON kernels face the same differential
+# oracle the x86 ones do: the vendored C++ builds for aarch64 too, and qemu runs
+# the resulting test binary.
+[target.aarch64-unknown-linux-gnu]
+linker = "aarch64-linux-gnu-gcc"
+runner = "qemu-aarch64 -L /usr/aarch64-linux-gnu"

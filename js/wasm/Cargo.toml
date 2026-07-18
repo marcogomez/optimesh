@@ -1,0 +1,36 @@
+[package]
+name = "meshopt-wasm"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.87"
+publish = false
+license = "MIT"
+description = "wasm32 export shim giving the JavaScript modules the C ABI they expect, backed by the pure-Rust meshoptimizer"
+
+# Standalone crate: do not get absorbed into a parent workspace.
+[workspace]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+# Each JavaScript module embeds a wasm build with just its own exports; the
+# default carries everything for local experimentation.
+default = ["decoder", "encoder", "simplifier", "clusterizer", "tangents"]
+decoder = []
+encoder = []
+simplifier = []
+clusterizer = []
+tangents = []
+# Build the library's vectorized kernels. Pair with `-C target-feature=+simd128`,
+# which is what makes the wasm SIMD intrinsics available.
+simd = ["optimesh/simd"]
+
+[dependencies]
+optimesh = { path = "../.." }
+
+[profile.release]
+opt-level = "z"
+lto = true
+panic = "abort"
+strip = true

@@ -1,0 +1,9 @@
+# The JS glue calls __wasm_call_ctors before first use; the linker synthesizes
+# that function (defining it in Rust would collide), so export it here.
+[target.wasm32-unknown-unknown]
+rustflags = ["-C", "link-arg=--export=__wasm_call_ctors"]
+
+# Lets `cargo xtask <command>` also work from inside js/wasm/ (the alias's
+# manifest path is resolved relative to the invocation directory).
+[alias]
+xtask = "run --quiet --manifest-path ../../xtask/Cargo.toml --"

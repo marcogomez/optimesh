@@ -1,0 +1,9 @@
+meshoptimizer C++ vendored as a test-only differential oracle.
+NOT shipped. Source: github.com/zeux/meshoptimizer
+Pinned commit: b2faaa14d61c37180299f7c888ead0612a1a8730
+
+vendor/  upstream src/: the 20 library translation units + meshoptimizer.h.
+         Byte-identity against the pinned commit re-verified 2026-07-11.
+
+Refresh with: cargo xtask vendor <path-to-upstream-checkout>
+          or: cargo xtask vendor --clone <git-ref>

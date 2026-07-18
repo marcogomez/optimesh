@@ -1,0 +1,33 @@
+[package]
+name = "gltfpack"
+version = "1.1.0"
+edition = "2021"
+rust-version = "1.87"
+license = "MIT"
+description = "Pure-Rust port of gltfpack, the meshoptimizer glTF optimizer"
+
+# Standalone crate: do not get absorbed into a parent workspace.
+[workspace]
+
+[features]
+# Compile the upstream gltfpack C++ as a reference oracle and link it into the
+# test binary. Differential tests run inputs through both the Rust code and this
+# oracle and assert identical output. Requires a C++ toolchain at build time.
+# Test-only; the shipped crate never links any C++.
+oracle = []
+
+[dependencies]
+# The pure-Rust meshoptimizer port that gltfpack optimizes geometry with.
+optimesh = { path = ".." }
+
+[dev-dependencies]
+rand = "0.8"
+rand_chacha = "0.3"
+# Point stderr (fd 2) at /dev/null before the differential tests run, so the
+# vendored reference's own diagnostics stay out of the test log. libc supplies
+# dup2; ctor runs the redirect once at test-process start.
+libc = "0.2"
+ctor = "0.2"
+
+[build-dependencies]
+cc = "1"

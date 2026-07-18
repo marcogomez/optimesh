@@ -1,0 +1,28 @@
+[package]
+name = "meshopt-demo"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.87"
+publish = false
+license = "MIT"
+description = "The meshoptimizer demo testbed: runs every library algorithm over a mesh and prints size/quality statistics, plus the cluster-LOD (nanite) demo"
+
+# Standalone crate: do not get absorbed into a parent workspace.
+[workspace]
+
+[features]
+# Compile the upstream demo as a reference executable for the differential
+# test (which diffs both programs' stat output on the same mesh).
+oracle = []
+
+[dependencies]
+# The pure-Rust meshoptimizer port the demo exercises.
+optimesh = { path = ".." }
+# For fast_obj (OBJ mesh input).
+gltfpack = { path = "../gltfpack" }
+# For the sdefl deflate port (post-deflate size statistics).
+meshopt-tools = { path = "../tools" }
+
+[[bin]]
+name = "demo"
+path = "src/main.rs"

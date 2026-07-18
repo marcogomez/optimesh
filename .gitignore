@@ -1,0 +1,58 @@
+# Rust / Cargo build output (matches every crate's target dir in the workspace)
+target/
+**/*.rs.bk
+*.pdb
+
+# Cargo.lock is intentionally tracked: this workspace builds binaries
+# (gltfpack, demo, tools). Do not ignore it.
+
+# cargo-fuzz
+fuzz/target/
+fuzz/artifacts/
+fuzz/coverage/
+# The corpus is not tracked: it is machine-generated and regenerable by
+# running the fuzzers (see the fuzz/ section in README.md). Fuzzing starts
+# cold on a fresh clone and rebuilds coverage as it runs.
+fuzz/corpus/
+
+# Coverage / profiling
+*.profraw
+*.profdata
+/coverage/
+perf.data
+perf.data.old
+
+# C / C++ oracle build leftovers (the vendored sources under oracle/vendor
+# stay tracked; only compiled objects are ignored). Note: *.obj is NOT ignored
+# because .obj here is the Wavefront mesh format (e.g. demo/pirate.obj), not a
+# compiled object; MSVC object files are not produced by this Rust build.
+*.o
+*.a
+*.lib
+*.so
+*.dylib
+*.d
+
+# Node (js/ package)
+node_modules/
+npm-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Python tooling (tools/py)
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.pytest_cache/
+
+# Editor / IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db

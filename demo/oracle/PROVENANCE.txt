@@ -1,0 +1,26 @@
+meshoptimizer demo testbed vendored as a test-only differential oracle.
+NOT shipped. Source: github.com/zeux/meshoptimizer
+Pinned commit: b2faaa14d61c37180299f7c888ead0612a1a8730
+
+vendor/demo    upstream demo/: main.cpp (testbed), nanite.cpp + clusterlod.h
+               (cluster LOD demo), tests.cpp (embedded unit tests, silent on
+               success). The integration test compiles them into a reference
+               executable and diffs both programs' output on the same mesh,
+               masking only timing figures.
+vendor/tools   objloader.cpp (the fast_obj implementation the testbed links).
+vendor/src     meshoptimizer.h only (the demo includes it as ../src/; the
+               implementation compiles from the library crate's oracle/vendor).
+vendor/extern  fast_obj.h (OBJ parsing) and sdefl.h (post-deflate statistics).
+
+The browser demos and mesh assets (../index.html, ../simplify.html,
+../pirate.obj, ../pirate.glb) are vendored verbatim from upstream demo/; they
+run against the shipped js/ modules and the native testbed and are not part of
+the oracle build.
+
+Not vendored: ansi.c (a C89 #include compilability check with no Rust
+counterpart - the crate is inherently usable from Rust) and meshletdec.slang
+(the GPU meshlet decoder; reimplemented portably as tools/src/meshletdec.wgsl
+with a wgpu differential test, mirroring the vcachetester reimplementation).
+
+Refresh with: cargo xtask vendor <path-to-upstream-checkout>
+          or: cargo xtask vendor --clone <git-ref>

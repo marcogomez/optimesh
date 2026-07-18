@@ -1,0 +1,15 @@
+[package]
+name = "xtask"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.87"
+publish = false
+description = "Development tasks for the meshoptimizer port: gates, vendoring, hygiene"
+
+# Standalone crate: do not get absorbed into a parent workspace.
+[workspace]
+
+[dependencies]
+# SHA-256 for the vendored-source integrity manifest. Dev tooling only; the
+# shipped crates never depend on this.
+sha2 = "0.10"

@@ -1,0 +1,55 @@
+[package]
+name = "optimesh"
+version = "1.1.0"
+edition = "2021"
+rust-version = "1.87"
+license = "MIT"
+description = "Pure-Rust port of the meshoptimizer geometry processing library"
+repository = "https://github.com/marcogomez/optimesh"
+keywords = ["mesh", "geometry", "optimization", "gltf", "graphics"]
+categories = ["graphics", "rendering", "game-development", "compression"]
+# Publish only the library to crates.io. The vendored C++ oracle, the integration
+# tests, the golden data, and the js/wasm distribution stay in the repository but
+# are not part of the shipped crate.
+include = ["/src/**/*.rs", "/build.rs", "/README.md", "/LICENSE"]
+
+# docs.rs documents the pure-Rust surface. The oracle features are test-only and
+# would drag in a C++ toolchain, so the docs build never enables them.
+[package.metadata.docs.rs]
+features = ["simd"]
+
+# Standalone crate: do not get absorbed into a parent workspace.
+[workspace]
+
+[features]
+# Compile the upstream meshoptimizer C++ as a scalar reference oracle and link
+# it into the test binary. Differential tests run inputs through both the Rust
+# code and this oracle and assert identical output. Requires a C++ toolchain at
+# build time. Test-only; the shipped library never links any C++.
+oracle = []
+# Like `oracle`, but compiles the C++ with its SIMD paths enabled for
+# performance comparison rather than the scalar reference. Mutually exclusive
+# with `oracle`.
+oracle-simd = []
+# Use vectorized paths instead of the scalar ones: SSE2 through SSE4.1 on
+# x86_64 (dispatched at runtime where above the baseline), NEON on aarch64, and
+# simd128 on wasm32 (which needs `-C target-feature=+simd128`). These reproduce
+# the reference's vectorized arithmetic, including its rsqrt approximation, so
+# the vertex filters match `oracle-simd` rather than `oracle`; every other
+# vectorized path is integer-only and matches both.
+simd = []
+
+[dependencies]
+# Pure-Rust libm for the handful of floating-point routines (frexp, ldexp) that
+# are not in core/std, so the library stays free of C and builds for wasm.
+libm = "0.2"
+
+[dev-dependencies]
+rand = "0.8"
+rand_chacha = "0.3"
+# SHA-256 for the golden byte gate (tests/goldens.rs). Test-only; the shipped
+# library never depends on this.
+sha2 = "0.10"
+
+[build-dependencies]
+cc = "1"
